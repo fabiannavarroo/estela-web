@@ -1,0 +1,802 @@
+/* Estilos generales de la página */
+
+
+
+/*
+    1. COLORES.
+    Guardamos los colores en variables para poder reutilizarlos.
+    El JavaScript pone en el body la clase tema-claro, tema-oscuro o tema-sepia
+    y así cambian todos los colores de la web a la vez.
+*/
+
+
+
+/* Tema claro */
+.tema-claro {
+    --fondo: #faf9f6; /* color del fondo */
+    --texto: #292621; /* color del texto principal */
+    --texto-suave: #645e57;  /* texto secundario */
+    --linea: #d7d1c9; /* bordes y separadores */
+    --caja: #f0ede7; /* fondo de cajas y etiquetas */
+    --caja-oscura: #e4dfd7; /* fondo al pasar el ratón */
+    --acento: #8c4c37; /* color terracota de Estela */
+}
+
+/* Tema oscuro */
+.tema-oscuro {
+    --fondo: #252320;
+    --texto: #f6f3ed;
+    --texto-suave: #d2c9bd;
+    --linea: #716b62;
+    --caja: #37332f;
+    --caja-oscura: #48433e;
+    --acento: #ffbf9e;
+}
+
+/* Tema sepia */
+.tema-sepia {
+    --fondo: #f1e7d2;
+    --texto: #392d22;
+    --texto-suave: #665440;
+    --linea: #b5a183;
+    --caja: #e8dcc4;
+    --caja-oscura: #dccdb0;
+    --acento: #864a34;
+}
+
+
+
+/*
+    2. Estilos generales.
+*/
+
+
+
+body {
+    margin: 0;
+    background-color: var(--fondo);
+    color: var(--texto);
+    font-family: "Instrument Sans", Arial, sans-serif;
+    line-height: 1.6; /* altura de línea para mejorar la legibilidad */
+}
+
+/* Estilos para los titulos */
+h1, h2, h3 {
+    font-family: "Newsreader", Georgia, serif;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+/* Estilos para los enlaces */
+a {
+    color: var(--texto);
+    text-decoration: none;
+}
+
+/* Estilos para los enlaces al pasar el ratón por encima */
+a:hover {
+    text-decoration: underline;
+}
+
+/* Estilo para las imagenes que nunca se salgan del contenedor */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/*
+    Contorno al moverse con el tabulador.
+    Usamos :focus-visible en vez de :focus: así el cuadrado NO sale al hacer
+    clic con el ratón, pero SÍ sale al navegar con el teclado (accesibilidad).
+*/
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 2px;
+}
+
+/* Enlace "Saltar al contenido": está escondido arriba y aparece al pulsar Tab */
+.saltar {
+    position: absolute;
+    top: -100px;
+    left: 20px;
+    padding: 10px;
+    background-color: var(--fondo);
+}
+
+.saltar:focus {
+    top: 20px;
+}
+
+
+
+/*
+    3. Botones.
+    Todos los botones de la web tienen forma de píldora.
+    - Normal: borde oscuro y fondo claro (Guardar artículo, filtros...).
+    - Principal: relleno oscuro (Publicar comentario, Explorar artículos).
+    - Activo: relleno oscuro y en negrita (la opción elegida).
+*/
+
+
+
+/* Botón normal */
+button,
+.boton {
+    display: inline-block;
+    font-family: inherit; /* misma fuente que el resto de la web */
+    font-size: 15px;
+    padding: 10px 22px;
+    background-color: var(--fondo);
+    color: var(--texto);
+    border: 1px solid var(--texto);
+    border-radius: 30px; /* bordes redondeados en forma de píldora */
+    cursor: pointer; /* la mano al pasar el ratón */
+    transition: background-color 0.3s; /* el fondo cambia suavemente */
+}
+
+/* Al pasar el ratón el fondo se oscurece un poco */
+button:hover,
+.boton:hover {
+    background-color: var(--caja-oscura);
+    text-decoration: none;
+}
+
+/* Botón principal */
+.boton-principal {
+    background-color: var(--texto);
+    color: var(--fondo);
+}
+
+/* El principal cambia un poco de tono al pasar el ratón */
+.boton-principal:hover {
+    background-color: var(--texto);
+    opacity: 0.85;
+}
+
+/*
+    Botón activo.
+    No usamos solo el color: también ponemos el texto en negrita,
+    pensando en Siobhán (daltonismo).
+*/
+button.activo {
+    background-color: var(--texto);
+    color: var(--fondo);
+    font-weight: 600;
+}
+
+/* Al pasar el ratón por un botón activo sigue oscuro (si no, el texto no se leería) */
+button.activo:hover {
+    background-color: var(--texto);
+    opacity: 0.85;
+}
+
+
+
+/*
+    4. Barra de progreso.
+*/
+
+
+
+#barra-progreso {
+    position: fixed; /* fijamos la barra en la parte superior de la ventana */
+    top: 0;
+    left: 0;
+    width: 0%; /* inicialmente está vacía */
+    height: 4px;
+    background-color: var(--acento);
+    z-index: 9999; /* aseguramos que esté por encima de otros elementos */
+}
+
+
+
+/*
+    5. Cabecera.
+*/
+
+
+
+header {
+    display: flex; /* elementos en fila */
+    justify-content: space-between; /* separados a los extremos */
+    align-items: center; /* centrados en vertical */
+    flex-wrap: wrap; /* si no caben, bajan de línea */
+    gap: 20px;
+    padding: 20px 40px;
+    border-bottom: 1px solid var(--linea);
+}
+
+/* Logo ESTELA con letras separadas */
+.logo {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 26px;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+}
+
+/* Menú principal */
+nav {
+    display: flex;
+    gap: 25px;
+    margin-left: auto; /* empuja el menú a la derecha, junto a Apariencia */
+}
+
+/* Enlaces del menú y logo de la cabecera (a.logo: solo el logo que es enlace, no el del pie) */
+nav a,
+a.logo {
+    position: relative; /* la línea se coloca respecto al enlace */
+    text-decoration: none;
+    transition: color 0.3s; /* el color cambia suavemente */
+}
+
+/* La línea de debajo: al principio mide 0 */
+nav a::after,
+a.logo::after {
+    content: ''; /* obligatorio para que ::after aparezca */
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -5px; /* 5px por debajo del texto */
+    width: 0; /* empieza sin ancho */
+    height: 2px; /* grosor de la línea */
+    margin: auto; /* crece desde el medio */
+    background-color: var(--acento);
+    transition: width 0.3s; /* el ancho cambia en 0.3s */
+}
+
+/* Al pasar el ratón o llegar con el tabulador el texto del menú cambia de color */
+nav a:hover,
+nav a:focus-visible {
+    color: var(--acento);
+    text-decoration: none; /* quitamos el subrayado normal */
+}
+
+/* El logo mantiene su color negro: solo aparece la línea */
+a.logo:hover,
+a.logo:focus-visible {
+    color: var(--texto);
+    text-decoration: none;
+}
+
+/* y la línea crece hasta ocupar todo el enlace */
+nav a:hover::after,
+nav a:focus-visible::after,
+a.logo:hover::after,
+a.logo:focus-visible::after {
+    width: 100%;
+}
+
+/*
+    Pestaña en la que estamos.
+    En el HTML el enlace de la página actual lleva aria-current="page":
+    su línea se queda siempre visible.
+*/
+nav a[aria-current="page"]::after {
+    width: 100%;
+}
+
+/*
+    Menú desplegable de apariencia.
+    Usamos <details> y <summary>: se abre y se cierra solo.
+    El JavaScript solo se encarga de cerrarlo al pinchar fuera.
+*/
+
+/* El desplegable es la referencia para colocar el panel debajo */
+.apariencia {
+    position: relative;
+}
+
+/* Botón "Aa Apariencia" con forma de píldora */
+.apariencia summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    background-color: var(--caja);
+    border: 1px solid var(--texto);
+    border-radius: 30px;
+    cursor: pointer;
+    list-style: none; /* quita el triángulo que trae summary por defecto */
+    transition: background-color 0.3s;
+}
+
+/* Al pasar el ratón se oscurece un poco, igual que los botones */
+.apariencia summary:hover {
+    background-color: var(--caja-oscura);
+}
+
+/* Quita el triángulo en Safari y Chrome */
+.apariencia summary::-webkit-details-marker {
+    display: none;
+}
+
+/* "Aa" con la fuente de los títulos */
+.apariencia-icono {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 18px;
+}
+
+/* Panel que aparece al abrir el desplegable */
+.apariencia-panel {
+    position: absolute; /* flota encima del contenido */
+    top: calc(100% + 10px); /* 10px por debajo del botón */
+    right: 0; /* alineado con el borde derecho del botón */
+    width: 330px;
+    padding: 20px 24px;
+    background-color: var(--fondo);
+    border: 1px solid var(--texto-suave);
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12); /* sombra suave */
+    z-index: 20; /* por encima del artículo */
+}
+
+/* Título "Personaliza la lectura" */
+.apariencia-titulo {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 20px;
+    margin: 0 0 15px 0;
+}
+
+/* Quitamos el borde que los fieldset traen por defecto */
+.apariencia fieldset {
+    border: none;
+    margin: 0 0 10px 0;
+    padding: 0;
+}
+
+/* Títulos "Tema" y "Tamaño del texto" */
+.apariencia legend {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* Botones del panel un poco más pequeños */
+.apariencia-panel button {
+    padding: 8px 16px;
+    margin: 0 4px 8px 0; /* separación entre botones */
+}
+
+
+
+/*
+    6. Estructura común de las páginas.
+*/
+
+
+
+/* Contenido centrado */
+main {
+    max-width: 1100px;
+    margin: 0 auto; /* auto en los lados para que se centre */
+    padding: 40px 20px;
+}
+
+/* texto pequeño en mayúsculas encima de los títulos */
+.categoria {
+    color: var(--acento);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+/* Título grande de cada página */
+.titulo-pagina {
+    font-size: 44px;
+    margin: 10px 0;
+}
+
+/* Texto de introducción debajo del título de la página */
+.intro {
+    color: var(--texto-suave);
+    font-size: 18px;
+    max-width: 650px;
+}
+
+/* Separación entre secciones */
+.seccion {
+    margin-top: 60px;
+}
+
+.seccion h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+/* Lista de etiquetas en fila y sin viñetas */
+.etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none; /* quita los puntos de la lista */
+    padding: 0;
+}
+
+.etiquetas li {
+    background-color: var(--caja);
+    padding: 4px 12px;
+    border-radius: 20px; /* bordes redondeados */
+    font-size: 13px;
+}
+
+
+
+/*
+    7. Portada (index).
+*/
+
+
+
+/* Imagen a un lado y texto al otro */
+.portada {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.portada img {
+    width: 50%;
+    border-radius: 8px;
+}
+
+.portada h1 {
+    font-size: 50px;
+    margin: 10px 0;
+}
+
+.portada p {
+    font-size: 18px;
+    color: var(--texto-suave);
+}
+
+/* Índice automático de artículos */
+#indice {
+    padding-left: 20px;
+    font-size: 18px;
+}
+
+#indice li {
+    margin-bottom: 8px;
+}
+
+#indice a {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 20px;
+}
+
+
+
+/*
+    8. Tarjetas de artículos y perfumes.
+*/
+
+
+
+/* Rejilla de 4 columnas */
+.rejilla {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 25px;
+}
+
+/* Cada tarjeta */
+.tarjeta {
+    border-bottom: 1px solid var(--linea);
+    padding-bottom: 15px;
+}
+
+.tarjeta img {
+    width: 100%;
+    border-radius: 6px;
+}
+
+.tarjeta h3 {
+    font-size: 22px;
+    margin: 8px 0;
+}
+
+.resumen {
+    color: var(--texto-suave);
+    font-size: 15px;
+}
+
+/* Las fotos de los perfumes tienen fondo blanco: les ponemos un marco claro */
+.tarjeta-perfume img {
+    background-color: #ffffff;
+    border: 1px solid var(--linea);
+}
+
+/* Nombre del perfume */
+.tarjeta-perfume h2 {
+    font-size: 26px;
+    margin: 8px 0 0 0;
+}
+
+/* Lista de notas del perfume */
+.notas {
+    font-size: 14px;
+    color: var(--texto-suave);
+}
+
+
+
+/*
+    9. Explorar: buscador y filtros.
+*/
+
+
+
+.buscador {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 500px;
+}
+
+.buscador label {
+    font-weight: 600;
+}
+
+/* Campo de búsqueda y campo de comentario */
+input,
+textarea {
+    font-family: inherit;
+    font-size: 16px;
+    padding: 10px;
+    background-color: var(--fondo);
+    color: var(--texto);
+    border: 1px solid var(--texto);
+    border-radius: 4px;
+}
+
+/* Fila de botones de etiquetas */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 25px 0;
+}
+
+/* Texto "Mostrando X de 4 artículos" */
+#contador-resultados {
+    color: var(--texto-suave);
+}
+
+/* Palabras resaltadas por el buscador */
+mark {
+    background-color: #ffe08a;
+    color: #292621;
+    border-radius: 2px;
+}
+
+/* Mensajes cuando no hay resultados o no hay guardados */
+.mensaje-vacio {
+    background-color: var(--caja);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+
+
+/*
+    10. Artículos.
+*/
+
+
+
+/* El artículo es más estrecho para que se lea mejor */
+.articulo,
+.comentarios {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+/* Título del artículo */
+.articulo h1 {
+    font-size: 46px;
+    margin: 10px 0;
+}
+
+/* Frase de introducción debajo del título */
+.entradilla {
+    font-size: 20px;
+    color: var(--texto-suave);
+}
+
+/* Fila con autor, tiempo de lectura y botón de guardar, entre dos líneas */
+.datos-articulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-top: 1px solid var(--linea);
+    border-bottom: 1px solid var(--linea);
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.imagen-articulo {
+    width: 100%;
+    border-radius: 6px;
+    margin: 20px 0;
+}
+
+/* Tamaño del texto del artículo. Ponemos el tamaño por defecto mediano */
+#texto-articulo {
+    font-size: 18px;
+}
+
+.letra-pequena #texto-articulo {
+    font-size: 15px;
+}
+
+.letra-grande #texto-articulo {
+    font-size: 22px;
+}
+
+#texto-articulo h2 {
+    font-size: 1.6em; /* em: crece junto con el tamaño del texto */
+}
+
+
+
+/*
+    11. Comentarios.
+*/
+
+
+
+.comentarios {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--linea);
+}
+
+.comentarios h2 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+/* Aviso de que los comentarios se guardan en el navegador */
+.aviso {
+    color: var(--texto-suave);
+    font-size: 15px;
+}
+
+/* cada campo debajo del anterior */
+#formulario-comentario {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+#formulario-comentario label {
+    font-weight: 600;
+}
+
+/* El botón de publicar no ocupa todo el ancho */
+#formulario-comentario button {
+    align-self: flex-start;
+    margin-top: 10px;
+}
+
+/* Cada comentario publicado */
+#lista-comentarios {
+    list-style: none;
+    padding: 0;
+}
+
+#lista-comentarios li {
+    background-color: var(--caja);
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 8px;
+}
+
+#lista-comentarios p {
+    margin: 0;
+}
+
+/* Fecha del comentario */
+.fecha {
+    color: var(--texto-suave);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+
+
+/*
+    12. Pie de página.
+*/
+
+
+
+footer {
+    text-align: center;
+    padding: 30px;
+    margin-top: 60px;
+    border-top: 1px solid var(--linea);
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+
+
+/*
+    13. Tablets.
+    Estas reglas solo se aplican si la pantalla mide 1000px o menos.
+*/
+
+@media (max-width: 1000px) {
+
+    /* Rejilla de 2 columnas */
+    .rejilla {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+
+/*
+    14. Móviles.
+    Estas reglas solo se aplican si la pantalla mide 760px o menos.
+*/
+
+@media (max-width: 760px) {
+
+    /* Cabecera en columna en lugar de en fila */
+    header {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    /* El menú puede bajar de línea y va centrado */
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-left: 0;
+    }
+
+    /* En el móvil el panel no flota: aparece debajo del botón y empuja el contenido */
+    .apariencia-panel {
+        position: static;
+        width: auto;
+        margin-top: 10px;
+    }
+
+    /* Portada: la imagen encima del texto */
+    .portada {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .portada img {
+        width: 100%;
+    }
+
+    /* Títulos más pequeños */
+    .portada h1,
+    .titulo-pagina,
+    .articulo h1 {
+        font-size: 32px;
+    }
+
+    /* Rejilla de 1 columna */
+    .rejilla {
+        grid-template-columns: 1fr;
+    }
+
+    /* Tiempo de lectura y botón uno debajo del otro */
+    .datos-articulo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}

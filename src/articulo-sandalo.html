@@ -1,129 +1,184 @@
 <!DOCTYPE html>
+
 <html lang="es">
+
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Dos ingredientes que combinan la suavidad de la madera con el carácter de una flor.">
-<title>Sándalo y rosa: un diálogo de aromas — Estela</title>
-<link rel="icon" href="../images/estela-icono.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style/estela.css?v=20261114-recortes">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Estela: revista digital de perfumes, ingredientes y cultura olfativa">
+
+    <title>El sándalo | Estela</title>
+
+    <!-- Ponemos el icono de la web -->
+    <link rel="icon" href="../images/estela-icono.png">
+    <!-- Nuestra hoja de estilos -->
+    <link rel="stylesheet" href="../style/estilo.css">
+    <!-- Ponemos las fuentes de Google -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;family=Newsreader:wght@400;500&amp;display=swap">
+
 </head>
-<body class="estela tema-claro fuente-mediano" data-pagina="articulo">
-<!-- Enlace para saltar la cabecera (teclado y lectores de pantalla) -->
-<a class="e-skip" href="#contenido">Saltar al contenido</a>
-<!-- Barra de progreso de lectura: la rellena script/estela.js al hacer scroll -->
-<div class="e-progress" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-
-<!-- Cabecera y navegación principal -->
-<header class="e-header">
-  <a class="e-logo" href="index.html" aria-label="Estela, inicio"><span>ESTELA</span></a>
-  <nav aria-label="Navegación principal">
-    <a href="index.html">Inicio</a>
-    <a href="explorar.html">Explorar</a>
-    <a href="perfumes.html">Perfumes</a>
-    <a href="guardados.html">Guardados <span id="contador-guardados">(0)</span></a>
-  </nav>
-
-  <details class="e-appearance">
-    <summary aria-label="Ajustes de apariencia"><span class="e-appearance-icon" aria-hidden="true">Aa</span><span class="e-appearance-label">Apariencia</span></summary>
-    <div class="e-appearance-panel">
-      <h2 class="e-appearance-title">Personaliza la lectura</h2>
-      <div class="e-tools">
-        <fieldset>
-          <legend>Tema</legend>
-          <button type="button" data-tema="claro" aria-pressed="true" aria-label="Tema claro">Claro</button>
-          <button type="button" data-tema="oscuro" aria-pressed="false" aria-label="Tema oscuro">Oscuro</button>
-          <button type="button" data-tema="sepia" aria-pressed="false" aria-label="Tema sepia">Sepia</button>
-        </fieldset>
-        <fieldset>
-          <legend>Tamaño del texto</legend>
-          <button type="button" data-tamano="pequeño" aria-pressed="false" aria-label="Tamaño pequeño">Pequeño</button>
-          <button type="button" data-tamano="mediano" aria-pressed="true" aria-label="Tamaño mediano">Mediano</button>
-          <button type="button" data-tamano="grande" aria-pressed="false" aria-label="Tamaño grande">Grande</button>
-        </fieldset>
-      </div>
-    </div>
-  </details>
-</header>
 
 
+<body class="tema-claro">
 
-<main id="contenido" tabindex="-1">
-  <article id="lectura" class="e-reading" data-id="sandalo">
-    <div class="e-article-top"><a href="explorar.html">← Volver a explorar</a></div>
+    <!-- Enlace para saltar al contenido con el teclado (aparece al pulsar Tab) -->
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
 
-    <header class="e-article-header">
-      <p class="e-kicker">Cultura</p>
-      <h1>Sándalo y rosa: un diálogo de aromas</h1>
-      <p class="e-lead">Dos ingredientes que combinan la suavidad de la madera con el carácter de una flor.</p>
-      <div class="e-meta">
-        <!-- El tiempo se recalcula en estela.js contando palabras (200 palabras/minuto) -->
-        <span>Equipo Estela · <span id="tiempo-lectura">1 min</span> de lectura</span>
-        <button type="button" class="e-outline" data-guardar="sandalo" data-largo aria-pressed="false">Guardar artículo</button>
-      </div>
+    <!-- Barra de progreso de lectura: el JS cambia su ancho al hacer scroll -->
+    <div id="barra-progreso"></div>
+
+    <!-- Ponemos el header de la web -->
+    <header>
+
+        <!-- Ponemos el logo de la web que nos lleve a la página principal -->
+        <a href="index.html" class="logo">Estela</a>
+
+        <!-- Menú principal de navegación. aria-current="page" marca la pestaña en la que estamos -->
+        <nav aria-label="Menú principal">
+
+            <a href="index.html">Inicio</a>
+            <a href="explorar.html">Explorar</a>
+            <a href="perfumes.html">Perfumes</a>
+            <a href="guardados.html">Guardados <span id="contador-guardados"></span></a>
+
+        </nav>
+
+        <!-- Menú desplegable para personalizar la lectura.
+             details se abre y se cierra al pulsar summary -->
+        <details class="apariencia">
+
+            <!-- Botón que abre el panel. "Aa" es decorativo, por eso aria-hidden -->
+            <summary>
+                <span class="apariencia-icono" aria-hidden="true">Aa</span>
+                Apariencia
+            </summary>
+
+            <!-- Panel con las opciones -->
+            <div class="apariencia-panel">
+
+                <p class="apariencia-titulo">Personaliza la lectura</p>
+
+                <!-- fieldset agrupa los botones y legend es su título -->
+                <fieldset>
+
+                    <legend>Tema</legend>
+                    <button type="button" id="tema-claro">Claro</button>
+                    <button type="button" id="tema-oscuro">Oscuro</button>
+                    <button type="button" id="tema-sepia">Sepia</button>
+
+                </fieldset>
+
+                <fieldset>
+
+                    <legend>Tamaño del texto</legend>
+                    <button type="button" id="letra-pequena">Pequeño</button>
+                    <button type="button" id="letra-mediana">Mediano</button>
+                    <button type="button" id="letra-grande">Grande</button>
+
+                </fieldset>
+
+            </div>
+
+        </details>
+
     </header>
 
-    <img class="e-article-img" src="../images/editorial-familias.jpg" alt="Rosa, cítricos, flores blancas y madera dispuestos sobre lino" width="1280" height="960">
 
-    <div class="e-article-layout">
-      <!-- Tabla de contenidos: estela.js la genera a partir de los h2 del cuerpo -->
-      <nav class="e-toc" aria-label="Índice del artículo">
-        <strong>En este artículo</strong>
-        <ol id="toc"></ol>
-      </nav>
+    <!-- Contenido principal -->
+    <main id="contenido">
 
-      <div>
-        <div class="e-body" id="cuerpo">
-          <section id="seccion-0">
-            <h2>La madera de sándalo</h2>
-            <p>En perfumería, la nota de sándalo suele describirse como suave y cremosa. Puede aportar profundidad a una composición sin tapar por completo otros ingredientes.</p>
-          </section>
-          <section id="seccion-1">
-            <h2>La rosa y sus matices</h2>
-            <p>La rosa no tiene una única expresión. Según la composición puede sentirse fresca, delicada, especiada o más intensa. El contexto de las demás notas modifica nuestra percepción.</p>
-          </section>
-          <section id="seccion-2">
-            <h2>Un acorde para explorar</h2>
-            <p>La combinación de una flor y una madera ilustra cómo las notas se complementan. Escuchar las primeras impresiones y volver a oler después permite apreciar su evolución.</p>
-          </section>
-        </div>
+        <!-- El id identifica el artículo: el JS lo usa para guardarlo y para sus comentarios -->
+        <article id="sandalo" class="articulo">
 
-        <!-- Etiquetas: al pulsar una se abre Explorar ya filtrado -->
-        <div class="e-tags">
-          <span>Etiquetas:</span>
-          <a href="explorar.html?etiqueta=amaderado">amaderado</a>
-          <a href="explorar.html?etiqueta=floral">floral</a>
-        </div>
+            <p class="categoria">Ingredientes</p>
 
-        <!-- Comentarios (se guardan solo en este navegador) -->
-        <section class="e-comments" aria-labelledby="t-comentarios">
-          <h2 id="t-comentarios">Comentarios</h2>
-          <p>Los comentarios se guardan únicamente en este navegador y no se comparten con otras personas.</p>
-          <form id="form-comentario">
-            <label for="comentario">Tu comentario</label>
-            <textarea id="comentario" name="comentario" maxlength="500" rows="4"></textarea>
-            <button class="e-primary" type="submit">Publicar comentario</button>
-          </form>
-          <p role="status" id="aviso"></p>
-          <div id="lista-comentarios"></div>
+            <h1>El sándalo, una madera cremosa y tranquila</h1>
+
+            <!-- Entradilla: resumen corto del artículo -->
+            <p class="entradilla">Cómo es el olor del sándalo y por qué aparece en el fondo de tantos perfumes.</p>
+
+            <!-- Aquí incluimos el autor, el tiempo de lectura y el botón de guardar -->
+            <div class="datos-articulo">
+
+                <!-- El JS será el encargado de contar las palabras y escribir aquí los minutos -->
+                <span>Equipo Estela · <span id="tiempo-lectura"></span></span>
+                <button type="button" id="boton-guardar">Guardar artículo</button>
+
+            </div>
+
+            <!-- Etiquetas del artículo -->
+            <ul class="etiquetas">
+
+                <li>amaderado</li>
+
+            </ul>
+
+            <img src="../images/wood.jpg" alt="Un trozo de madera clara junto a una rosa seca sobre un fondo beige" class="imagen-articulo">
+
+            <!-- Texto del artículo. El JS contará las palabras de este div para el tiempo de lectura -->
+            <div id="texto-articulo">
+
+                <p>Cuando pensamos en un perfume amaderado, solemos imaginar algo seco y oscuro. El sándalo es la excepción: es una madera suave, cremosa y casi lechosa, que transmite calma. Por eso se usa tanto en perfumes de hombre como de mujer.</p>
+
+                <h2>De dónde viene</h2>
+
+                <p>El sándalo más famoso es el de la India, sobre todo el de la región de Mysore. Su aceite se obtiene destilando la madera del interior del tronco, que solo tiene buen olor cuando el árbol ya es adulto, después de muchos años de crecimiento.</p>
+
+                <p>Durante el siglo XX se cortaron tantos árboles que el sándalo indio pasó a estar protegido. Hoy en día gran parte del sándalo que se usa en perfumería procede de plantaciones controladas, por ejemplo en Australia, y también existen moléculas sintéticas que imitan su olor.</p>
+
+                <h2>Una nota de fondo</h2>
+
+                <p>El sándalo se evapora muy despacio. Por eso forma parte de las notas de fondo, las que permanecen en la piel durante horas cuando el resto del perfume ya ha desaparecido.</p>
+
+                <p>Además, ayuda a fijar otros ingredientes más ligeros, haciendo que el perfume dure más. Combina especialmente bien con la rosa, el jazmín, la vainilla y las especias.</p>
+
+                <h2>¿Cómo reconocerlo?</h2>
+
+                <p>El olor del sándalo es redondo y cálido, sin las notas ahumadas de otras maderas. Muchas personas lo describen como un olor a madera con leche o a piel limpia. Para reconocerlo, aplica un perfume amaderado y vuelve a olerlo unas horas después: lo que queda al final suele ser ese fondo suave y cremoso.</p>
+
+            </div>
+
+        </article>
+
+        <!-- Sección de comentarios -->
+        <section class="comentarios" aria-labelledby="titulo-comentarios">
+
+            <h2 id="titulo-comentarios">Comentarios</h2>
+
+            <p class="aviso">Los comentarios se guardan únicamente en este navegador y no se comparten con otras personas.</p>
+
+            <!-- Formulario para escribir un comentario -->
+            <form id="formulario-comentario">
+
+                <label for="comentario">Tu comentario</label>
+                <textarea id="comentario" rows="4" required></textarea>
+
+                <button type="submit" class="boton-principal">Publicar comentario</button>
+
+            </form>
+
+            <!-- Aquí el JS irá añadiendo los comentarios -->
+            <ul id="lista-comentarios"></ul>
+
         </section>
-      </div>
-    </div>
-  </article>
-</main>
 
-<footer class="e-footer">
-  <a class="e-logo" href="index.html"><span>ESTELA</span></a>
-  <p>Una revista para descubrir la cultura del perfume.</p>
-  <p>Proyecto académico · Revista de demostración</p>
-</footer>
+    </main>
 
-<script src="../script/datos.js?v=20261114-recortes"></script>
-<script src="../script/estela.js?v=20261114-recortes"></script>
-<script src="../script/perfumes.js?v=20261114-recortes"></script>
-<script src="../script/perfumes-ui.js?v=20261114-recortes"></script>
+
+    <!-- Pie de página -->
+    <footer>
+
+        <p class="logo">Estela</p>
+        <p>Una revista para descubrir la cultura del perfume.</p>
+        <p>Proyecto académico · Interfaces de Usuario</p>
+
+    </footer>
+
+    <!-- El script va al final para que el HTML ya esté cargado -->
+    <script src="../script/script.js"></script>
+
 </body>
+
 </html>

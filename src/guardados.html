@@ -1,77 +1,122 @@
 <!DOCTYPE html>
+
 <html lang="es">
+
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Artículos que has guardado en Estela.">
-<title>Guardados — Estela</title>
-<link rel="icon" href="../images/estela-icono.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style/estela.css?v=20261114-recortes">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Estela: revista digital de perfumes, ingredientes y cultura olfativa">
+
+    <title>Guardados | Estela</title>
+
+    <!-- Ponemos el icono de la web -->
+    <link rel="icon" href="../images/estela-icono.png">
+    <!-- Nuestra hoja de estilos -->
+    <link rel="stylesheet" href="../style/estilo.css">
+    <!-- Ponemos las fuentes de Google -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;family=Newsreader:wght@400;500&amp;display=swap">
+
 </head>
-<body class="estela tema-claro fuente-mediano" data-pagina="guardados">
-<!-- Enlace para saltar la cabecera (teclado y lectores de pantalla) -->
-<a class="e-skip" href="#contenido">Saltar al contenido</a>
-
-<!-- Cabecera y navegación principal -->
-<header class="e-header">
-  <a class="e-logo" href="index.html" aria-label="Estela, inicio"><span>ESTELA</span></a>
-  <nav aria-label="Navegación principal">
-    <a href="index.html">Inicio</a>
-    <a href="explorar.html">Explorar</a>
-    <a href="perfumes.html">Perfumes</a>
-    <a href="guardados.html" aria-current="page">Guardados <span id="contador-guardados">(0)</span></a>
-  </nav>
-
-  <details class="e-appearance">
-    <summary aria-label="Ajustes de apariencia"><span class="e-appearance-icon" aria-hidden="true">Aa</span><span class="e-appearance-label">Apariencia</span></summary>
-    <div class="e-appearance-panel">
-      <h2 class="e-appearance-title">Personaliza la lectura</h2>
-      <div class="e-tools">
-        <fieldset>
-          <legend>Tema</legend>
-          <button type="button" data-tema="claro" aria-pressed="true" aria-label="Tema claro">Claro</button>
-          <button type="button" data-tema="oscuro" aria-pressed="false" aria-label="Tema oscuro">Oscuro</button>
-          <button type="button" data-tema="sepia" aria-pressed="false" aria-label="Tema sepia">Sepia</button>
-        </fieldset>
-        <fieldset>
-          <legend>Tamaño del texto</legend>
-          <button type="button" data-tamano="pequeño" aria-pressed="false" aria-label="Tamaño pequeño">Pequeño</button>
-          <button type="button" data-tamano="mediano" aria-pressed="true" aria-label="Tamaño mediano">Mediano</button>
-          <button type="button" data-tamano="grande" aria-pressed="false" aria-label="Tamaño grande">Grande</button>
-        </fieldset>
-      </div>
-    </div>
-  </details>
-</header>
 
 
+<body class="tema-claro">
 
-<main id="contenido" tabindex="-1">
-  <section class="e-section">
-    <p class="e-kicker">TU BIBLIOTECA</p>
-    <h1>Guardados</h1>
-    <p>Disponibles en este navegador. Si borras sus datos, se perderán.</p>
-    <p role="status" id="aviso"></p>
-    <div class="e-grid" id="rejilla"></div>
-    <noscript><p>Esta sección necesita JavaScript activado para mostrar los artículos.</p></noscript>
-    <div class="e-empty" id="vacio" hidden>
-      <h2>Aún no has guardado artículos</h2>
-      <p>Guarda los que quieras recuperar más tarde.</p>
-      <a class="e-primary" href="explorar.html">Explorar artículos</a>
-    </div>
-  </section>
-</main>
+    <!-- Enlace para saltar al contenido con el teclado (aparece al pulsar Tab) -->
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
 
-<footer class="e-footer">
-  <a class="e-logo" href="index.html"><span>ESTELA</span></a>
-  <p>Una revista para descubrir la cultura del perfume.</p>
-  <p>Proyecto académico · Revista de demostración</p>
-</footer>
+    <!-- Ponemos el header de la web -->
+    <header>
 
-<script src="../script/datos.js?v=20261114-recortes"></script>
-<script src="../script/estela.js?v=20261114-recortes"></script>
+        <!-- Ponemos el logo de la web que nos lleve a la página principal -->
+        <a href="index.html" class="logo">Estela</a>
+
+        <!-- Menú principal de navegación. aria-current="page" marca la pestaña en la que estamos -->
+        <nav aria-label="Menú principal">
+
+            <a href="index.html">Inicio</a>
+            <a href="explorar.html">Explorar</a>
+            <a href="perfumes.html">Perfumes</a>
+            <a href="guardados.html" aria-current="page">Guardados <span id="contador-guardados"></span></a>
+
+        </nav>
+
+        <!-- Menú desplegable para personalizar la lectura.
+             details se abre y se cierra al pulsar summary -->
+        <details class="apariencia">
+
+            <!-- Botón que abre el panel. "Aa" es decorativo, por eso aria-hidden -->
+            <summary>
+                <span class="apariencia-icono" aria-hidden="true">Aa</span>
+                Apariencia
+            </summary>
+
+            <!-- Panel con las opciones -->
+            <div class="apariencia-panel">
+
+                <p class="apariencia-titulo">Personaliza la lectura</p>
+
+                <!-- fieldset agrupa los botones y legend es su título -->
+                <fieldset>
+
+                    <legend>Tema</legend>
+                    <button type="button" id="tema-claro">Claro</button>
+                    <button type="button" id="tema-oscuro">Oscuro</button>
+                    <button type="button" id="tema-sepia">Sepia</button>
+
+                </fieldset>
+
+                <fieldset>
+
+                    <legend>Tamaño del texto</legend>
+                    <button type="button" id="letra-pequena">Pequeño</button>
+                    <button type="button" id="letra-mediana">Mediano</button>
+                    <button type="button" id="letra-grande">Grande</button>
+
+                </fieldset>
+
+            </div>
+
+        </details>
+
+    </header>
+
+
+    <!-- Contenido principal -->
+    <main id="contenido">
+
+        <p class="categoria">Tu biblioteca</p>
+        <h1 class="titulo-pagina">Artículos guardados</h1>
+        <p class="intro">Aquí aparecen los artículos que has guardado para leer más tarde. Se guardan en este navegador.</p>
+
+        <section class="seccion" aria-labelledby="titulo-guardados">
+
+            <h2 id="titulo-guardados">Tu lista</h2>
+
+            <!-- Mensaje que el JS enseña si no hay nada guardado -->
+            <p id="guardados-vacio" class="mensaje-vacio" style="display: none;">Todavía no has guardado ningún artículo. Pulsa «Guardar artículo» en cualquier lectura o <a href="explorar.html">explora la revista</a>.</p>
+
+            <!-- Aquí el JS pinta una tarjeta por cada artículo guardado -->
+            <div id="lista-guardados" class="rejilla"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Pie de página -->
+    <footer>
+
+        <p class="logo">Estela</p>
+        <p>Una revista para descubrir la cultura del perfume.</p>
+        <p>Proyecto académico · Interfaces de Usuario</p>
+
+    </footer>
+
+    <!-- El script va al final para que el HTML ya esté cargado -->
+    <script src="../script/script.js"></script>
+
 </body>
+
 </html>

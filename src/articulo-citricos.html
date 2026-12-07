@@ -1,129 +1,189 @@
 <!DOCTYPE html>
+
 <html lang="es">
+
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Una introducción sencilla a las notas luminosas de limón, naranja y bergamota.">
-<title>Una guía para descubrir los cítricos — Estela</title>
-<link rel="icon" href="../images/estela-icono.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style/estela.css?v=20261114-recortes">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Estela: revista digital de perfumes, ingredientes y cultura olfativa">
+
+    <title>Los cítricos | Estela</title>
+
+    <!-- Ponemos el icono de la web -->
+    <link rel="icon" href="../images/estela-icono.png">
+    <!-- Nuestra hoja de estilos -->
+    <link rel="stylesheet" href="../style/estilo.css">
+    <!-- Ponemos las fuentes de Google -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;family=Newsreader:wght@400;500&amp;display=swap">
+
 </head>
-<body class="estela tema-claro fuente-mediano" data-pagina="articulo">
-<!-- Enlace para saltar la cabecera (teclado y lectores de pantalla) -->
-<a class="e-skip" href="#contenido">Saltar al contenido</a>
-<!-- Barra de progreso de lectura: la rellena script/estela.js al hacer scroll -->
-<div class="e-progress" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-
-<!-- Cabecera y navegación principal -->
-<header class="e-header">
-  <a class="e-logo" href="index.html" aria-label="Estela, inicio"><span>ESTELA</span></a>
-  <nav aria-label="Navegación principal">
-    <a href="index.html">Inicio</a>
-    <a href="explorar.html">Explorar</a>
-    <a href="perfumes.html">Perfumes</a>
-    <a href="guardados.html">Guardados <span id="contador-guardados">(0)</span></a>
-  </nav>
-
-  <details class="e-appearance">
-    <summary aria-label="Ajustes de apariencia"><span class="e-appearance-icon" aria-hidden="true">Aa</span><span class="e-appearance-label">Apariencia</span></summary>
-    <div class="e-appearance-panel">
-      <h2 class="e-appearance-title">Personaliza la lectura</h2>
-      <div class="e-tools">
-        <fieldset>
-          <legend>Tema</legend>
-          <button type="button" data-tema="claro" aria-pressed="true" aria-label="Tema claro">Claro</button>
-          <button type="button" data-tema="oscuro" aria-pressed="false" aria-label="Tema oscuro">Oscuro</button>
-          <button type="button" data-tema="sepia" aria-pressed="false" aria-label="Tema sepia">Sepia</button>
-        </fieldset>
-        <fieldset>
-          <legend>Tamaño del texto</legend>
-          <button type="button" data-tamano="pequeño" aria-pressed="false" aria-label="Tamaño pequeño">Pequeño</button>
-          <button type="button" data-tamano="mediano" aria-pressed="true" aria-label="Tamaño mediano">Mediano</button>
-          <button type="button" data-tamano="grande" aria-pressed="false" aria-label="Tamaño grande">Grande</button>
-        </fieldset>
-      </div>
-    </div>
-  </details>
-</header>
 
 
+<body class="tema-claro">
 
-<main id="contenido" tabindex="-1">
-  <article id="lectura" class="e-reading" data-id="citricos">
-    <div class="e-article-top"><a href="explorar.html">← Volver a explorar</a></div>
+    <!-- Enlace para saltar al contenido con el teclado (aparece al pulsar Tab) -->
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
 
-    <header class="e-article-header">
-      <p class="e-kicker">Guías</p>
-      <h1>Una guía para descubrir los cítricos</h1>
-      <p class="e-lead">Una introducción sencilla a las notas luminosas de limón, naranja y bergamota.</p>
-      <div class="e-meta">
-        <!-- El tiempo se recalcula en estela.js contando palabras (200 palabras/minuto) -->
-        <span>Equipo Estela · <span id="tiempo-lectura">1 min</span> de lectura</span>
-        <button type="button" class="e-outline" data-guardar="citricos" data-largo aria-pressed="false">Guardar artículo</button>
-      </div>
+    <!-- Barra de progreso de lectura: el JS cambia su ancho al hacer scroll -->
+    <div id="barra-progreso"></div>
+
+    <!-- Ponemos el header de la web -->
+    <header>
+
+        <!-- Ponemos el logo de la web que nos lleve a la página principal -->
+        <a href="index.html" class="logo">Estela</a>
+
+        <!-- Menú principal de navegación. aria-current="page" marca la pestaña en la que estamos -->
+        <nav aria-label="Menú principal">
+
+            <a href="index.html">Inicio</a>
+            <a href="explorar.html">Explorar</a>
+            <a href="perfumes.html">Perfumes</a>
+            <a href="guardados.html">Guardados <span id="contador-guardados"></span></a>
+
+        </nav>
+
+        <!-- Menú desplegable para personalizar la lectura.
+             details se abre y se cierra al pulsar summary -->
+        <details class="apariencia">
+
+            <!-- Botón que abre el panel. "Aa" es decorativo, por eso aria-hidden -->
+            <summary>
+                <span class="apariencia-icono" aria-hidden="true">Aa</span>
+                Apariencia
+            </summary>
+
+            <!-- Panel con las opciones -->
+            <div class="apariencia-panel">
+
+                <p class="apariencia-titulo">Personaliza la lectura</p>
+
+                <!-- fieldset agrupa los botones y legend es su título -->
+                <fieldset>
+
+                    <legend>Tema</legend>
+                    <button type="button" id="tema-claro">Claro</button>
+                    <button type="button" id="tema-oscuro">Oscuro</button>
+                    <button type="button" id="tema-sepia">Sepia</button>
+
+                </fieldset>
+
+                <fieldset>
+
+                    <legend>Tamaño del texto</legend>
+                    <button type="button" id="letra-pequena">Pequeño</button>
+                    <button type="button" id="letra-mediana">Mediano</button>
+                    <button type="button" id="letra-grande">Grande</button>
+
+                </fieldset>
+
+            </div>
+
+        </details>
+
     </header>
 
-    <img class="e-article-img" src="../images/citrus.jpg" alt="Un limón cortado sobre una superficie neutra" width="1280" height="960">
 
-    <div class="e-article-layout">
-      <!-- Tabla de contenidos: estela.js la genera a partir de los h2 del cuerpo -->
-      <nav class="e-toc" aria-label="Índice del artículo">
-        <strong>En este artículo</strong>
-        <ol id="toc"></ol>
-      </nav>
+    <!-- Contenido principal -->
+    <main id="contenido">
 
-      <div>
-        <div class="e-body" id="cuerpo">
-          <section id="seccion-0">
-            <h2>Qué es una nota cítrica</h2>
-            <p>Las notas cítricas evocan la piel y el zumo de frutas como el limón, la naranja o la bergamota. En una fragancia suelen aportar una primera impresión fresca y luminosa.</p>
-          </section>
-          <section id="seccion-1">
-            <h2>Cómo evoluciona un perfume</h2>
-            <p>Las notas de salida son las primeras que percibimos. Con el tiempo dejan espacio a las notas de corazón y, después, a las notas de fondo, que pueden permanecer más tiempo en la piel.</p>
-          </section>
-          <section id="seccion-2">
-            <h2>Una forma de empezar</h2>
-            <p>Compara dos fragancias y fíjate en qué sensaciones te produce cada una. La experiencia cambia con el tiempo y con cada persona, así que conviene probar antes de decidir.</p>
-          </section>
-        </div>
+        <!-- El id identifica el artículo: el JS lo usa para guardarlo y para sus comentarios -->
+        <article id="citricos" class="articulo">
 
-        <!-- Etiquetas: al pulsar una se abre Explorar ya filtrado -->
-        <div class="e-tags">
-          <span>Etiquetas:</span>
-          <a href="explorar.html?etiqueta=c%C3%ADtrico">cítrico</a>
-          <a href="explorar.html?etiqueta=fresco">fresco</a>
-        </div>
+            <p class="categoria">Ingredientes</p>
 
-        <!-- Comentarios (se guardan solo en este navegador) -->
-        <section class="e-comments" aria-labelledby="t-comentarios">
-          <h2 id="t-comentarios">Comentarios</h2>
-          <p>Los comentarios se guardan únicamente en este navegador y no se comparten con otras personas.</p>
-          <form id="form-comentario">
-            <label for="comentario">Tu comentario</label>
-            <textarea id="comentario" name="comentario" maxlength="500" rows="4"></textarea>
-            <button class="e-primary" type="submit">Publicar comentario</button>
-          </form>
-          <p role="status" id="aviso"></p>
-          <div id="lista-comentarios"></div>
+            <h1>Los cítricos: la frescura que abre un perfume</h1>
+
+            <!-- Entradilla: resumen corto del artículo -->
+            <p class="entradilla">Una introducción sencilla a las notas luminosas de limón, naranja y bergamota.</p>
+
+            <!-- Aquí incluimos el autor, el tiempo de lectura y el botón de guardar -->
+            <div class="datos-articulo">
+
+                <!-- El JS será el encargado de contar las palabras y escribir aquí los minutos -->
+                <span>Equipo Estela · <span id="tiempo-lectura"></span></span>
+                <button type="button" id="boton-guardar">Guardar artículo</button>
+
+            </div>
+
+            <!-- Etiquetas del artículo -->
+            <ul class="etiquetas">
+
+                <li>cítrico</li>
+                <li>fresco</li>
+
+            </ul>
+
+            <img src="../images/citrus.jpg" alt="Un limón cortado por la mitad sobre una superficie clara" class="imagen-articulo">
+
+            <!-- Texto del artículo. El JS contará las palabras de este div para el tiempo de lectura -->
+            <div id="texto-articulo">
+
+                <p>Cuando nos echamos un perfume, lo primero que percibimos casi siempre es un toque fresco y luminoso. En muchos casos, esa primera impresión viene de los cítricos: limón, bergamota, naranja, mandarina o pomelo. Son ingredientes alegres, fáciles de reconocer y presentes en perfumes de todo tipo.</p>
+
+                <h2>¿Por qué duran tan poco?</h2>
+
+                <p>Los aceites cítricos son muy volátiles, es decir, se evaporan rápido. Por eso suelen aparecer en las notas de salida, la parte del perfume que se nota durante los primeros minutos. Después dejan paso a las notas de corazón y de fondo, que son más intensas y duraderas.</p>
+
+                <p>Esto explica algo que a mucha gente le sorprende: un perfume puede oler muy distinto al aplicarlo y una hora después. No es que se haya estropeado, sino que los cítricos ya se han evaporado y ahora se perciben otros ingredientes.</p>
+
+                <h2>Cómo se obtienen</h2>
+
+                <p>A diferencia de muchas flores, los cítricos no se suelen destilar. Su aceite se encuentra en la piel de la fruta y se extrae presionándola en frío. Es un método sencillo que conserva el olor fresco y natural de la cáscara.</p>
+
+                <h2>La bergamota, la gran protagonista</h2>
+
+                <p>La bergamota es un cítrico cultivado sobre todo en Calabria, al sur de Italia. Su olor es menos ácido que el del limón y tiene un punto floral y ligeramente amargo. Es uno de los ingredientes más usados en perfumería y aparece en fragancias muy conocidas, tanto frescas como orientales.</p>
+
+                <p>Los cítricos también están en el origen de las aguas de colonia, perfumes ligeros que se hicieron populares en el siglo XVIII y que todavía hoy se asocian con la limpieza y el verano.</p>
+
+                <h2>Consejo para empezar</h2>
+
+                <p>Si estás empezando en el mundo del perfume, los cítricos son una buena puerta de entrada. Prueba una fragancia con bergamota o limón y fíjate en cómo cambia su olor con el paso del tiempo. Así entenderás de forma práctica cómo funciona la pirámide olfativa.</p>
+
+            </div>
+
+        </article>
+
+        <!-- Sección de comentarios -->
+        <section class="comentarios" aria-labelledby="titulo-comentarios">
+
+            <h2 id="titulo-comentarios">Comentarios</h2>
+
+            <p class="aviso">Los comentarios se guardan únicamente en este navegador y no se comparten con otras personas.</p>
+
+            <!-- Formulario para escribir un comentario -->
+            <form id="formulario-comentario">
+
+                <label for="comentario">Tu comentario</label>
+                <textarea id="comentario" rows="4" required></textarea>
+
+                <button type="submit" class="boton-principal">Publicar comentario</button>
+
+            </form>
+
+            <!-- Aquí el JS irá añadiendo los comentarios -->
+            <ul id="lista-comentarios"></ul>
+
         </section>
-      </div>
-    </div>
-  </article>
-</main>
 
-<footer class="e-footer">
-  <a class="e-logo" href="index.html"><span>ESTELA</span></a>
-  <p>Una revista para descubrir la cultura del perfume.</p>
-  <p>Proyecto académico · Revista de demostración</p>
-</footer>
+    </main>
 
-<script src="../script/datos.js?v=20261114-recortes"></script>
-<script src="../script/estela.js?v=20261114-recortes"></script>
-<script src="../script/perfumes.js?v=20261114-recortes"></script>
-<script src="../script/perfumes-ui.js?v=20261114-recortes"></script>
+
+    <!-- Pie de página -->
+    <footer>
+
+        <p class="logo">Estela</p>
+        <p>Una revista para descubrir la cultura del perfume.</p>
+        <p>Proyecto académico · Interfaces de Usuario</p>
+
+    </footer>
+
+    <!-- El script va al final para que el HTML ya esté cargado -->
+    <script src="../script/script.js"></script>
+
 </body>
+
 </html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Estela: revista digital de perfumes, ingredientes y cultura olfativa">
+
+    <title>La pirámide olfativa | Estela</title>
+
+    <!-- Ponemos el icono de la web -->
+    <link rel="icon" href="../images/estela-icono.png">
+    <!-- Nuestra hoja de estilos -->
+    <link rel="stylesheet" href="../style/estilo.css">
+    <!-- Ponemos las fuentes de Google -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;family=Newsreader:wght@400;500&amp;display=swap">
+
+</head>
+
+
+<body class="tema-claro">
+
+    <!-- Enlace para saltar al contenido con el teclado (aparece al pulsar Tab) -->
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
+
+    <!-- Barra de progreso de lectura: el JS cambia su ancho al hacer scroll -->
+    <div id="barra-progreso"></div>
+
+    <!-- Ponemos el header de la web -->
+    <header>
+
+        <!-- Ponemos el logo de la web que nos lleve a la página principal -->
+        <a href="index.html" class="logo">Estela</a>
+
+        <!-- Menú principal de navegación. aria-current="page" marca la pestaña en la que estamos -->
+        <nav aria-label="Menú principal">
+
+            <a href="index.html">Inicio</a>
+            <a href="explorar.html">Explorar</a>
+            <a href="perfumes.html">Perfumes</a>
+            <a href="guardados.html">Guardados <span id="contador-guardados"></span></a>
+
+        </nav>
+
+        <!-- Menú desplegable para personalizar la lectura.
+             details se abre y se cierra al pulsar summary -->
+        <details class="apariencia">
+
+            <!-- Botón que abre el panel. "Aa" es decorativo, por eso aria-hidden -->
+            <summary>
+                <span class="apariencia-icono" aria-hidden="true">Aa</span>
+                Apariencia
+            </summary>
+
+            <!-- Panel con las opciones -->
+            <div class="apariencia-panel">
+
+                <p class="apariencia-titulo">Personaliza la lectura</p>
+
+                <!-- fieldset agrupa los botones y legend es su título -->
+                <fieldset>
+
+                    <legend>Tema</legend>
+                    <button type="button" id="tema-claro">Claro</button>
+                    <button type="button" id="tema-oscuro">Oscuro</button>
+                    <button type="button" id="tema-sepia">Sepia</button>
+
+                </fieldset>
+
+                <fieldset>
+
+                    <legend>Tamaño del texto</legend>
+                    <button type="button" id="letra-pequena">Pequeño</button>
+                    <button type="button" id="letra-mediana">Mediano</button>
+                    <button type="button" id="letra-grande">Grande</button>
+
+                </fieldset>
+
+            </div>
+
+        </details>
+
+    </header>
+
+
+    <!-- Contenido principal -->
+    <main id="contenido">
+
+        <!-- El id identifica el artículo: el JS lo usa para guardarlo y para sus comentarios -->
+        <article id="piramide" class="articulo">
+
+            <p class="categoria">Guías</p>
+
+            <h1>La pirámide olfativa explicada fácil</h1>
+
+            <!-- Entradilla: resumen corto del artículo -->
+            <p class="entradilla">Notas de salida, de corazón y de fondo: lo que necesitas saber para entender un perfume.</p>
+
+            <!-- Aquí incluimos el autor, el tiempo de lectura y el botón de guardar -->
+            <div class="datos-articulo">
+
+                <!-- El JS será el encargado de contar las palabras y escribir aquí los minutos -->
+                <span>Equipo Estela · <span id="tiempo-lectura"></span></span>
+                <button type="button" id="boton-guardar">Guardar artículo</button>
+
+            </div>
+
+            <!-- Etiquetas del artículo -->
+            <ul class="etiquetas">
+
+                <li>guía</li>
+
+            </ul>
+
+            <img src="../images/editorial-piramide.jpg" alt="Ingredientes de perfume: lima, flores de azahar, una rosa, vainas de vainilla y virutas de madera" class="imagen-articulo">
+
+            <!-- Texto del artículo. El JS contará las palabras de este div para el tiempo de lectura -->
+            <div id="texto-articulo">
+
+                <p>Seguro que alguna vez has leído la descripción de un perfume y has visto palabras como notas de salida, de corazón o de fondo. Juntas forman lo que se llama la pirámide olfativa, una forma sencilla de explicar cómo cambia un perfume desde que lo aplicas hasta que desaparece.</p>
+
+                <h2>Notas de salida</h2>
+
+                <p>Son las primeras que se perciben y también las que menos duran, normalmente entre unos minutos y media hora. Suelen ser ingredientes ligeros y frescos, como los cítricos o algunas hierbas aromáticas. Su función es dar la primera impresión del perfume.</p>
+
+                <h2>Notas de corazón</h2>
+
+                <p>Aparecen cuando las notas de salida se van apagando y duran varias horas. Son el centro del perfume y definen su carácter. Aquí suelen estar las flores, como el jazmín o la rosa, y algunas especias.</p>
+
+                <h2>Notas de fondo</h2>
+
+                <p>Son las más pesadas y las que más tiempo permanecen en la piel, a veces durante todo el día. Suelen ser maderas como el sándalo, la vainilla, el ámbar o el almizcle. Además, ayudan a que el resto de notas duren más.</p>
+
+                <h2>¿Por qué funciona así?</h2>
+
+                <p>Todo depende de la volatilidad, es decir, de lo rápido que se evapora cada ingrediente. Los ingredientes ligeros se evaporan antes y los pesados tardan mucho más. Por eso el olor de un perfume va evolucionando con el tiempo.</p>
+
+                <h2>Consejo para probar perfumes</h2>
+
+                <p>No decidas si te gusta un perfume nada más olerlo. Aplícalo en la piel, no solo en un papel, y espera al menos media hora. Así podrás conocer también su corazón y su fondo, que son la parte que vas a oler durante más tiempo.</p>
+
+            </div>
+
+        </article>
+
+        <!-- Sección de comentarios -->
+        <section class="comentarios" aria-labelledby="titulo-comentarios">
+
+            <h2 id="titulo-comentarios">Comentarios</h2>
+
+            <p class="aviso">Los comentarios se guardan únicamente en este navegador y no se comparten con otras personas.</p>
+
+            <!-- Formulario para escribir un comentario -->
+            <form id="formulario-comentario">
+
+                <label for="comentario">Tu comentario</label>
+                <textarea id="comentario" rows="4" required></textarea>
+
+                <button type="submit" class="boton-principal">Publicar comentario</button>
+
+            </form>
+
+            <!-- Aquí el JS irá añadiendo los comentarios -->
+            <ul id="lista-comentarios"></ul>
+
+        </section>
+
+    </main>
+
+
+    <!-- Pie de página -->
+    <footer>
+
+        <p class="logo">Estela</p>
+        <p>Una revista para descubrir la cultura del perfume.</p>
+        <p>Proyecto académico · Interfaces de Usuario</p>
+
+    </footer>
+
+    <!-- El script va al final para que el HTML ya esté cargado -->
+    <script src="../script/script.js"></script>
+
+</body>
+
+</html>

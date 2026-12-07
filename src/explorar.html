@@ -1,93 +1,195 @@
 <!DOCTYPE html>
+
 <html lang="es">
+
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Busca artículos de Estela por palabra o filtra por etiqueta.">
-<title>Explorar artículos — Estela</title>
-<link rel="icon" href="../images/estela-icono.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style/estela.css?v=20261114-recortes">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Estela: revista digital de perfumes, ingredientes y cultura olfativa">
+
+    <title>Explorar | Estela</title>
+
+    <!-- Ponemos el icono de la web -->
+    <link rel="icon" href="../images/estela-icono.png">
+    <!-- Nuestra hoja de estilos -->
+    <link rel="stylesheet" href="../style/estilo.css">
+    <!-- Ponemos las fuentes de Google -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;family=Newsreader:wght@400;500&amp;display=swap">
+
 </head>
-<body class="estela tema-claro fuente-mediano" data-pagina="explorar">
-<!-- Enlace para saltar la cabecera (teclado y lectores de pantalla) -->
-<a class="e-skip" href="#contenido">Saltar al contenido</a>
-
-<!-- Cabecera y navegación principal -->
-<header class="e-header">
-  <a class="e-logo" href="index.html" aria-label="Estela, inicio"><span>ESTELA</span></a>
-  <nav aria-label="Navegación principal">
-    <a href="index.html">Inicio</a>
-    <a href="explorar.html" aria-current="page">Explorar</a>
-    <a href="perfumes.html">Perfumes</a>
-    <a href="guardados.html">Guardados <span id="contador-guardados">(0)</span></a>
-  </nav>
-
-  <details class="e-appearance">
-    <summary aria-label="Ajustes de apariencia"><span class="e-appearance-icon" aria-hidden="true">Aa</span><span class="e-appearance-label">Apariencia</span></summary>
-    <div class="e-appearance-panel">
-      <h2 class="e-appearance-title">Personaliza la lectura</h2>
-      <div class="e-tools">
-        <fieldset>
-          <legend>Tema</legend>
-          <button type="button" data-tema="claro" aria-pressed="true" aria-label="Tema claro">Claro</button>
-          <button type="button" data-tema="oscuro" aria-pressed="false" aria-label="Tema oscuro">Oscuro</button>
-          <button type="button" data-tema="sepia" aria-pressed="false" aria-label="Tema sepia">Sepia</button>
-        </fieldset>
-        <fieldset>
-          <legend>Tamaño del texto</legend>
-          <button type="button" data-tamano="pequeño" aria-pressed="false" aria-label="Tamaño pequeño">Pequeño</button>
-          <button type="button" data-tamano="mediano" aria-pressed="true" aria-label="Tamaño mediano">Mediano</button>
-          <button type="button" data-tamano="grande" aria-pressed="false" aria-label="Tamaño grande">Grande</button>
-        </fieldset>
-      </div>
-    </div>
-  </details>
-</header>
 
 
+<body class="tema-claro">
 
-<main id="contenido" tabindex="-1">
-  <section class="e-section e-explore">
-    <p class="e-kicker">EL ARCHIVO DE ESTELA</p>
-    <h1>Explorar artículos</h1>
-    <p>Encuentra historias por palabra o nota olfativa.</p>
+    <!-- Enlace para saltar al contenido con el teclado (aparece al pulsar Tab) -->
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
 
-    <!-- Buscador: filtra mientras se escribe y resalta las coincidencias -->
-    <form id="form-buscar" action="explorar.html" method="get" role="search">
-      <label class="e-label" for="buscar">Buscar artículos</label>
-      <div class="e-search">
-        <input id="buscar" name="q" type="search" placeholder="Perfume, ingrediente o tema" autocomplete="off">
-        <button type="button" id="limpiar" disabled>Limpiar</button>
-      </div>
-    </form>
+    <!-- Ponemos el header de la web -->
+    <header>
 
-    <!-- Filtro por etiquetas (botones generados por estela.js) -->
-    <fieldset class="e-filters" id="filtros">
-      <legend>Filtrar por etiqueta</legend>
-    </fieldset>
+        <!-- Ponemos el logo de la web que nos lleve a la página principal -->
+        <a href="index.html" class="logo">Estela</a>
 
-    <p class="e-count" id="contador" role="status"></p>
-    <div class="e-grid" id="rejilla"></div>
-    <div class="e-load-wrap"><button class="e-outline" type="button" id="cargar-mas" hidden>Mostrar más artículos</button></div>
-    <noscript><p>Esta sección necesita JavaScript activado para mostrar los artículos.</p></noscript>
-    <div class="e-empty" id="vacio" hidden>
-      <h2>No encontramos artículos</h2>
-      <p>Prueba otra palabra o elimina el filtro.</p>
-      <button type="button" class="e-outline" id="ver-todos">Ver todos los artículos</button>
-    </div>
-  </section>
-</main>
+        <!-- Menú principal de navegación. aria-current="page" marca la pestaña en la que estamos -->
+        <nav aria-label="Menú principal">
 
-<footer class="e-footer">
-  <a class="e-logo" href="index.html"><span>ESTELA</span></a>
-  <p>Una revista para descubrir la cultura del perfume.</p>
-  <p>Proyecto académico · Revista de demostración</p>
-</footer>
+            <a href="index.html">Inicio</a>
+            <a href="explorar.html" aria-current="page">Explorar</a>
+            <a href="perfumes.html">Perfumes</a>
+            <a href="guardados.html">Guardados <span id="contador-guardados"></span></a>
 
-<script src="../script/datos.js?v=20261114-recortes"></script>
-<script src="../script/estela.js?v=20261114-recortes"></script>
+        </nav>
+
+        <!-- Menú desplegable para personalizar la lectura.
+             details se abre y se cierra al pulsar summary -->
+        <details class="apariencia">
+
+            <!-- Botón que abre el panel. "Aa" es decorativo, por eso aria-hidden -->
+            <summary>
+                <span class="apariencia-icono" aria-hidden="true">Aa</span>
+                Apariencia
+            </summary>
+
+            <!-- Panel con las opciones -->
+            <div class="apariencia-panel">
+
+                <p class="apariencia-titulo">Personaliza la lectura</p>
+
+                <!-- fieldset agrupa los botones y legend es su título -->
+                <fieldset>
+
+                    <legend>Tema</legend>
+                    <button type="button" id="tema-claro">Claro</button>
+                    <button type="button" id="tema-oscuro">Oscuro</button>
+                    <button type="button" id="tema-sepia">Sepia</button>
+
+                </fieldset>
+
+                <fieldset>
+
+                    <legend>Tamaño del texto</legend>
+                    <button type="button" id="letra-pequena">Pequeño</button>
+                    <button type="button" id="letra-mediana">Mediano</button>
+                    <button type="button" id="letra-grande">Grande</button>
+
+                </fieldset>
+
+            </div>
+
+        </details>
+
+    </header>
+
+
+    <!-- Contenido principal -->
+    <main id="contenido">
+
+        <p class="categoria">Explorar</p>
+        <h1 class="titulo-pagina">Encuentra tu próxima lectura</h1>
+        <p class="intro">Busca por palabras o filtra por etiquetas. Las coincidencias se resaltan en los resultados.</p>
+
+        <!-- Buscador: el JS filtra las tarjetas mientras escribimos -->
+        <div class="buscador">
+            <label for="buscador">Buscar artículos</label>
+            <input type="search" id="buscador" placeholder="Por ejemplo: bergamota">
+        </div>
+
+        <!-- Filtro por etiquetas. data-etiqueta dice qué etiqueta filtra cada botón -->
+        <div class="filtros" role="group" aria-label="Filtrar por etiqueta">
+
+                <button type="button" class="filtro activo" data-etiqueta="todas" aria-pressed="true">Todas</button>
+                <button type="button" class="filtro" data-etiqueta="cítrico" aria-pressed="false">Cítrico</button>
+                <button type="button" class="filtro" data-etiqueta="fresco" aria-pressed="false">Fresco</button>
+                <button type="button" class="filtro" data-etiqueta="floral" aria-pressed="false">Floral</button>
+                <button type="button" class="filtro" data-etiqueta="amaderado" aria-pressed="false">Amaderado</button>
+                <button type="button" class="filtro" data-etiqueta="guía" aria-pressed="false">Guía</button>
+                <button type="button" id="limpiar">Limpiar</button>
+
+        </div>
+
+        <!-- Resultados -->
+        <section aria-labelledby="titulo-resultados">
+
+            <h2 id="titulo-resultados">Artículos</h2>
+
+            <!-- aria-live: los lectores de pantalla leen el recuento cuando cambia -->
+            <p id="contador-resultados" aria-live="polite"></p>
+
+            <!-- Mensaje que el JS enseña si no hay resultados -->
+            <p id="sin-resultados" class="mensaje-vacio" style="display: none;">No hay artículos que coincidan. Prueba con otra palabra o pulsa «Limpiar».</p>
+
+            <div class="rejilla">
+
+            <!-- Tarjeta: Los cítricos -->
+            <article class="tarjeta" data-etiquetas="cítrico fresco">
+                <!-- alt vacío: la imagen es decorativa, el título ya dice de qué trata -->
+                <img src="../images/citrus.jpg" alt="">
+                <p class="categoria">Ingredientes</p>
+                <h3><a href="articulo-citricos.html">Los cítricos: la frescura que abre un perfume</a></h3>
+                <p class="resumen">Una introducción sencilla a las notas luminosas de limón, naranja y bergamota.</p>
+                <ul class="etiquetas">
+                    <li>cítrico</li>
+                    <li>fresco</li>
+                </ul>
+            </article>
+
+            <!-- Tarjeta: El jazmín -->
+            <article class="tarjeta" data-etiquetas="floral">
+                <!-- alt vacío: la imagen es decorativa, el título ya dice de qué trata -->
+                <img src="../images/jasmine.jpg" alt="">
+                <p class="categoria">Ingredientes</p>
+                <h3><a href="articulo-jazmin.html">El jazmín, la flor que se recoge al amanecer</a></h3>
+                <p class="resumen">Por qué el jazmín es una de las flores más valiosas de la perfumería.</p>
+                <ul class="etiquetas">
+                    <li>floral</li>
+                </ul>
+            </article>
+
+            <!-- Tarjeta: El sándalo -->
+            <article class="tarjeta" data-etiquetas="amaderado">
+                <!-- alt vacío: la imagen es decorativa, el título ya dice de qué trata -->
+                <img src="../images/wood.jpg" alt="">
+                <p class="categoria">Ingredientes</p>
+                <h3><a href="articulo-sandalo.html">El sándalo, una madera cremosa y tranquila</a></h3>
+                <p class="resumen">Cómo es el olor del sándalo y por qué aparece en el fondo de tantos perfumes.</p>
+                <ul class="etiquetas">
+                    <li>amaderado</li>
+                </ul>
+            </article>
+
+            <!-- Tarjeta: La pirámide olfativa -->
+            <article class="tarjeta" data-etiquetas="guía">
+                <!-- alt vacío: la imagen es decorativa, el título ya dice de qué trata -->
+                <img src="../images/editorial-piramide.jpg" alt="">
+                <p class="categoria">Guías</p>
+                <h3><a href="articulo-piramide.html">La pirámide olfativa explicada fácil</a></h3>
+                <p class="resumen">Notas de salida, de corazón y de fondo: lo que necesitas saber para entender un perfume.</p>
+                <ul class="etiquetas">
+                    <li>guía</li>
+                </ul>
+            </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Pie de página -->
+    <footer>
+
+        <p class="logo">Estela</p>
+        <p>Una revista para descubrir la cultura del perfume.</p>
+        <p>Proyecto académico · Interfaces de Usuario</p>
+
+    </footer>
+
+    <!-- El script va al final para que el HTML ya esté cargado -->
+    <script src="../script/script.js"></script>
+
 </body>
+
 </html>
