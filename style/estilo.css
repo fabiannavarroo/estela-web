@@ -52,6 +52,24 @@
 
 
 
+/*
+    Tamaño de la letra de TODA la web.
+    Todos los tamaños del CSS están en rem: 1rem es el tamaño de letra de la
+    etiqueta html. El JavaScript pone en el html la clase letra-pequena,
+    letra-mediana o letra-grande y así crece o encoge todo el texto a la vez.
+*/
+html {
+    font-size: 16px; /* mediano (por defecto): 1rem = 16px */
+}
+
+html.letra-pequena {
+    font-size: 14px; /* 1rem = 14px */
+}
+
+html.letra-grande {
+    font-size: 19px; /* 1rem = 19px */
+}
+
 body {
     margin: 0;
     background-color: var(--fondo);
@@ -128,7 +146,7 @@ button,
 .boton {
     display: inline-block;
     font-family: inherit; /* misma fuente que el resto de la web */
-    font-size: 15px;
+    font-size: 0.9375rem;
     padding: 10px 22px;
     background-color: var(--fondo);
     color: var(--texto);
@@ -213,7 +231,7 @@ header {
 /* Logo ESTELA con letras separadas */
 .logo {
     font-family: "Newsreader", Georgia, serif;
-    font-size: 26px;
+    font-size: 1.625rem;
     text-transform: uppercase;
     letter-spacing: 6px;
 }
@@ -317,7 +335,7 @@ nav a[aria-current="page"]::after {
 /* "Aa" con la fuente de los títulos */
 .apariencia-icono {
     font-family: "Newsreader", Georgia, serif;
-    font-size: 18px;
+    font-size: 1.125rem;
 }
 
 /* Panel que aparece al abrir el desplegable */
@@ -337,7 +355,7 @@ nav a[aria-current="page"]::after {
 /* Título "Personaliza la lectura" */
 .apariencia-titulo {
     font-family: "Newsreader", Georgia, serif;
-    font-size: 20px;
+    font-size: 1.25rem;
     margin: 0 0 15px 0;
 }
 
@@ -350,7 +368,7 @@ nav a[aria-current="page"]::after {
 
 /* Títulos "Tema" y "Tamaño del texto" */
 .apariencia legend {
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 600;
     margin-bottom: 10px;
 }
@@ -379,7 +397,7 @@ main {
 /* texto pequeño en mayúsculas encima de los títulos */
 .categoria {
     color: var(--acento);
-    font-size: 13px;
+    font-size: 0.8125rem;
     text-transform: uppercase;
     letter-spacing: 2px;
     margin: 0;
@@ -387,14 +405,14 @@ main {
 
 /* Título grande de cada página */
 .titulo-pagina {
-    font-size: 44px;
+    font-size: 2.75rem;
     margin: 10px 0;
 }
 
 /* Texto de introducción debajo del título de la página */
 .intro {
     color: var(--texto-suave);
-    font-size: 18px;
+    font-size: 1.125rem;
     max-width: 650px;
 }
 
@@ -404,7 +422,7 @@ main {
 }
 
 .seccion h2 {
-    font-size: 32px;
+    font-size: 2rem;
     margin-bottom: 20px;
 }
 
@@ -421,7 +439,7 @@ main {
     background-color: var(--caja);
     padding: 4px 12px;
     border-radius: 20px; /* bordes redondeados */
-    font-size: 13px;
+    font-size: 0.8125rem;
 }
 
 
@@ -445,19 +463,19 @@ main {
 }
 
 .portada h1 {
-    font-size: 50px;
+    font-size: 3.125rem;
     margin: 10px 0;
 }
 
 .portada p {
-    font-size: 18px;
+    font-size: 1.125rem;
     color: var(--texto-suave);
 }
 
 /* Índice automático de artículos */
 #indice {
     padding-left: 20px;
-    font-size: 18px;
+    font-size: 1.125rem;
 }
 
 #indice li {
@@ -466,7 +484,7 @@ main {
 
 #indice a {
     font-family: "Newsreader", Georgia, serif;
-    font-size: 20px;
+    font-size: 1.25rem;
 }
 
 
@@ -496,13 +514,13 @@ main {
 }
 
 .tarjeta h3 {
-    font-size: 22px;
+    font-size: 1.375rem;
     margin: 8px 0;
 }
 
 .resumen {
     color: var(--texto-suave);
-    font-size: 15px;
+    font-size: 0.9375rem;
 }
 
 /* Las fotos de los perfumes tienen fondo blanco: les ponemos un marco claro */
@@ -513,13 +531,13 @@ main {
 
 /* Nombre del perfume */
 .tarjeta-perfume h2 {
-    font-size: 26px;
+    font-size: 1.625rem;
     margin: 8px 0 0 0;
 }
 
 /* Lista de notas del perfume */
 .notas {
-    font-size: 14px;
+    font-size: 0.875rem;
     color: var(--texto-suave);
 }
 
@@ -546,7 +564,7 @@ main {
 input,
 textarea {
     font-family: inherit;
-    font-size: 16px;
+    font-size: 1rem;
     padding: 10px;
     background-color: var(--fondo);
     color: var(--texto);
@@ -598,13 +616,13 @@ mark {
 
 /* Título del artículo */
 .articulo h1 {
-    font-size: 46px;
+    font-size: 2.875rem;
     margin: 10px 0;
 }
 
 /* Frase de introducción debajo del título */
 .entradilla {
-    font-size: 20px;
+    font-size: 1.25rem;
     color: var(--texto-suave);
 }
 
@@ -617,7 +635,7 @@ mark {
     border-top: 1px solid var(--linea);
     border-bottom: 1px solid var(--linea);
     color: var(--texto-suave);
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .imagen-articulo {
@@ -626,17 +644,9 @@ mark {
     margin: 20px 0;
 }
 
-/* Tamaño del texto del artículo. Ponemos el tamaño por defecto mediano */
+/* Texto del artículo, un poco más grande que el resto para leer cómodo */
 #texto-articulo {
-    font-size: 18px;
-}
-
-.letra-pequena #texto-articulo {
-    font-size: 15px;
-}
-
-.letra-grande #texto-articulo {
-    font-size: 22px;
+    font-size: 1.125rem;
 }
 
 #texto-articulo h2 {
@@ -658,14 +668,14 @@ mark {
 }
 
 .comentarios h2 {
-    font-size: 40px;
+    font-size: 2.5rem;
     margin-bottom: 10px;
 }
 
 /* Aviso de que los comentarios se guardan en el navegador */
 .aviso {
     color: var(--texto-suave);
-    font-size: 15px;
+    font-size: 0.9375rem;
 }
 
 /* cada campo debajo del anterior */
@@ -706,7 +716,7 @@ mark {
 /* Fecha del comentario */
 .fecha {
     color: var(--texto-suave);
-    font-size: 13px;
+    font-size: 0.8125rem;
     margin-bottom: 5px;
 }
 
@@ -724,7 +734,7 @@ footer {
     margin-top: 60px;
     border-top: 1px solid var(--linea);
     color: var(--texto-suave);
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 
@@ -785,7 +795,7 @@ footer {
     .portada h1,
     .titulo-pagina,
     .articulo h1 {
-        font-size: 32px;
+        font-size: 2rem;
     }
 
     /* Rejilla de 1 columna */

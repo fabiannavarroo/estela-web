@@ -1,10 +1,3 @@
-/*
-    script.js - Funcionalidades de Estela.
-    Este mismo archivo se usa en todas las páginas, así que antes de usar
-    un elemento comprobamos que existe en la página (que no sea null).
-*/
-
-
 
 /*
     1. Datos de los artículos.
@@ -76,7 +69,7 @@ function marcarBoton(ids, idActivo) {
     }
 }
 
-/* Devuelve la lista de artículos guardados (un array de ids).
+/* Devuelve la lista de artículos guardados .
    localStorage solo guarda texto, por eso usamos JSON.parse para convertirlo en array.
    Si todavía no hay nada guardado, devuelve una lista vacía. */
 function leerGuardados() {
@@ -109,7 +102,7 @@ actualizarContador();
 
 
 /*
-    3. Menú de apariencia: cerrarlo al pinchar fuera.
+    3. Menú de apariencia cerrarlo al pinchar fuera.
     El <details> se abre y se cierra solo al pulsar "Apariencia",
     pero no se cierra si pinchamos en otra parte de la página.
 */
@@ -175,11 +168,12 @@ aplicarTema(localStorage.getItem('tema') || 'claro');
 
 const botonesLetra = ['letra-pequena', 'letra-mediana', 'letra-grande'];
 
-/* Igual que con los temas: ponemos una clase en el body y el CSS
-   cambia el tamaño del texto del artículo. */
+/* Parecido a los temas, pero la clase se pone en la etiqueta html
+   (document.documentElement). Como en el CSS los tamaños están en rem,
+   cambia el tamaño del texto de toda la web. */
 function aplicarLetra(tamano) {
-    document.body.classList.remove('letra-pequena', 'letra-mediana', 'letra-grande');
-    document.body.classList.add('letra-' + tamano);
+    document.documentElement.classList.remove('letra-pequena', 'letra-mediana', 'letra-grande');
+    document.documentElement.classList.add('letra-' + tamano);
 
     marcarBoton(botonesLetra, 'letra-' + tamano);
 
@@ -370,7 +364,7 @@ if (listaGuardados !== null && guardadosVacio !== null) {
 
 
 /*
-    10. Índice automático (portada).
+    10. Índice automático.
     Recorre las tarjetas de la página y crea una lista con un enlace a cada artículo.
 */
 
@@ -590,3 +584,7 @@ if (formulario !== null && articulo !== null) {
         mostrarComentarios(clave);
     });
 }
+
+
+
+
