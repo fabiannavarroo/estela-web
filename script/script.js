@@ -68,9 +68,7 @@ function marcarBoton(ids, idActivo) {
     }
 }
 
-/* Devuelve la lista de artículos guardados .
-   localStorage solo guarda texto, usamos JSON.parse para convertirlo en array.
-   Si todavía no hay nada guardado, devuelve una lista vacía. */
+/* Devuelve la lista de artículos guardados */
 function leerGuardados() {
     return JSON.parse(localStorage.getItem('guardados')) || [];
 }
