@@ -1,7 +1,6 @@
 
 /*
     1. Datos de los artículos.
-    Los usa la página de Guardados para mostrar los artículos guardados.
     El id tiene que coincidir con el id del <article> de cada página.
 */
 
@@ -60,7 +59,7 @@ function marcarBoton(ids, idActivo) {
         }
 
         if (ids[i] === idActivo) {
-            boton.classList.add('activo'); // estilo de botón activo (CSS)
+            boton.classList.add('activo'); // estilo de botón activo 
             boton.setAttribute('aria-pressed', 'true'); // aviso para lectores de pantalla
         } else {
             boton.classList.remove('activo');
@@ -70,7 +69,7 @@ function marcarBoton(ids, idActivo) {
 }
 
 /* Devuelve la lista de artículos guardados .
-   localStorage solo guarda texto, por eso usamos JSON.parse para convertirlo en array.
+   localStorage solo guarda texto, usamos JSON.parse para convertirlo en array.
    Si todavía no hay nada guardado, devuelve una lista vacía. */
 function leerGuardados() {
     return JSON.parse(localStorage.getItem('guardados')) || [];
@@ -102,9 +101,7 @@ actualizarContador();
 
 
 /*
-    3. Menú de apariencia cerrarlo al pinchar fuera.
-    El <details> se abre y se cierra solo al pulsar "Apariencia",
-    pero no se cierra si pinchamos en otra parte de la página.
+    3. Menú de apariencia
 */
 
 const apariencia = document.querySelector('.apariencia');
@@ -157,7 +154,7 @@ document.getElementById('tema-sepia').addEventListener('click', function () {
     aplicarTema('sepia');
 });
 
-// Al cargar la página, recuperamos el tema guardado (o el claro si no hay ninguno)
+// Al cargar la página, recuperamos el tema guardado
 aplicarTema(localStorage.getItem('tema') || 'claro');
 
 
@@ -249,8 +246,7 @@ if (textoArticulo !== null && spanTiempo !== null) {
 const articulo = document.querySelector('article.articulo');
 const botonGuardar = document.getElementById('boton-guardar');
 
-/* Cambia el texto del botón según si el artículo está guardado o no.
-   Así el usuario ve siempre el estado (heurística 1 de Nielsen). */
+/* Cambia el texto del botón según si el artículo está guardado o no. */
 function actualizarBotonGuardar() {
     const guardados = leerGuardados();
 
@@ -288,7 +284,6 @@ if (articulo !== null && botonGuardar !== null) {
 
 /*
     9. Página de guardados.
-    Pinta una tarjeta por cada artículo guardado, con un botón para quitarlo.
 */
 
 const listaGuardados = document.getElementById('lista-guardados');
@@ -365,7 +360,6 @@ if (listaGuardados !== null && guardadosVacio !== null) {
 
 /*
     10. Índice automático.
-    Recorre las tarjetas de la página y crea una lista con un enlace a cada artículo.
 */
 
 const indice = document.getElementById('indice');
@@ -401,12 +395,9 @@ const botonLimpiar = document.getElementById('limpiar');
 
 let etiquetaActiva = 'todas'; // al principio se ven todas
 
-/* Resalta en un elemento las partes del texto que coinciden con la búsqueda.
-   Va cortando el texto: lo que no coincide se añade como texto normal
-   y lo que coincide se mete dentro de una etiqueta <mark>. */
+/* Resalta en un elemento las partes del texto que coinciden con la búsqueda. */
 function resaltar(elemento, busqueda) {
-    const original = elemento.dataset.original; // texto sin resaltar (lo guardamos al cargar)
-
+    const original = elemento.dataset.original; // texto sin resaltar
     elemento.textContent = ''; // vaciamos el elemento
 
     if (busqueda === '') {
@@ -447,11 +438,11 @@ function filtrarArticulos() {
         const titulo = tarjeta.querySelector('h3 a');
         const resumen = tarjeta.querySelector('.resumen');
 
-        // ¿Tiene la etiqueta elegida? data-etiquetas="cítrico fresco" → ['cítrico', 'fresco']
+        // Tiene la etiqueta elegida
         const etiquetas = tarjeta.dataset.etiquetas.split(' ');
         const cumpleEtiqueta = etiquetaActiva === 'todas' || etiquetas.includes(etiquetaActiva);
 
-        // ¿Aparece la búsqueda en el título o en el resumen?
+        // Aparece la búsqueda en el título o en el resumen
         const texto = quitarTildes(titulo.dataset.original + ' ' + resumen.dataset.original);
         const cumpleBusqueda = texto.includes(busqueda);
 
@@ -466,7 +457,7 @@ function filtrarArticulos() {
         resaltar(resumen, busqueda);
     }
 
-    // Recuento real de resultados (heurística 1: visibilidad del estado)
+    // Recuento real de resultados
     contadorResultados.textContent = 'Mostrando ' + visibles + ' de ' + tarjetas.length + ' artículos';
 
     // Mensaje si no hay ninguno
@@ -506,7 +497,7 @@ if (buscador !== null) {
         });
     }
 
-    // Botón "Limpiar": borra la búsqueda y vuelve a "Todas" (control y libertad)
+    // Botón Limpiar: borra la búsqueda y vuelve a Todas 
     botonLimpiar.addEventListener('click', function () {
         buscador.value = '';
         botonesFiltro[0].click(); // el primer botón es "Todas"
@@ -556,7 +547,7 @@ function mostrarComentarios(clave) {
 }
 
 if (formulario !== null && articulo !== null) {
-    // Cada artículo guarda sus comentarios por separado, por ejemplo "comentarios-citricos"
+    // Cada artículo guarda sus comentarios por separado
     const clave = 'comentarios-' + articulo.id;
 
     mostrarComentarios(clave);
@@ -566,7 +557,7 @@ if (formulario !== null && articulo !== null) {
 
         const texto = document.getElementById('comentario').value.trim();
 
-        // Si el campo está vacío (solo espacios), no hacemos nada
+        // Si el campo está vacío, no hacemos nada
         if (texto === '') {
             return;
         }
@@ -575,7 +566,7 @@ if (formulario !== null && articulo !== null) {
 
         comentarios.push({
             texto: texto,
-            fecha: new Date().toLocaleDateString('es-ES') // fecha de hoy, ej: 7/12/2026
+            fecha: new Date().toLocaleDateString('es-ES') // fecha de hoy
         });
 
         localStorage.setItem(clave, JSON.stringify(comentarios));
